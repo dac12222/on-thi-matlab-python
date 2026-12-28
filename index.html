@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Trắc Nghiệm MATLAB, Simulink & Python (415 Câu)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">MP</div>
+        <div>
+          <h1>Ôn Thi MATLAB · Simulink · Python</h1>
+          <p>415 câu hỏi trắc nghiệm (Chương 1 – 9) · Chấm đúng/sai tức thì</p>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <span class="stat-pill" id="statTotal">Tổng: 415</span>
+        <span class="stat-pill good" id="statCorrect">Đúng: 0</span>
+        <span class="stat-pill bad" id="statWrong">Sai: 0</span>
+        <button class="btn" id="btnTheme" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="panel">
+        <h2 class="panel-title">Chế độ học</h2>
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="study">📚 Học bài</button>
+          <button class="mode-tab" data-mode="exam">⏱ Thi thử</button>
+          <button class="mode-tab" data-mode="wrong">❌ Câu sai (<span id="wrongCount">0</span>)</button>
+          <button class="mode-tab" data-mode="marked">⭐ Đánh dấu (<span id="markedCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="panel" id="chapterPanel">
+        <h2 class="panel-title">
+          <span>Chọn Chương</span>
+          <span id="chapterDoneSummary" style="font-weight:600;color:var(--primary)"></span>
+        </h2>
+        <div class="chapter-list" id="chapterList"></div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">
+          <span>Mục lục câu hỏi</span>
+          <span id="navCount" style="font-weight:600;"></span>
+        </h2>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <span class="icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Tìm câu hỏi, mã câu (vd: 4_3_2, diff, pandas, pie)..." />
+          </div>
+          <select id="sectionSelect" class="select-input" title="Lọc theo Dạng">
+            <option value="all">Tất cả các dạng</option>
+          </select>
+          <button class="btn" id="btnViewMode" title="Chuyển chế độ xem từng câu hoặc danh sách">📄 Xem từng câu</button>
+        </div>
+
+        <div class="toolbar-row">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="btnRevealAll">👁 Hiện tất cả đáp án</button>
+            <button class="btn" id="btnShuffleQ">🔀 Trộn câu hỏi</button>
+            <button class="btn" id="btnShuffleOpt">🎲 Trộn đáp án</button>
+            <button class="btn danger" id="btnReset">🔄 Làm lại mục này</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <span class="progress-text" id="progressText">0 / 0 câu (0%)</span>
+        </div>
+      </section>
+
+      <section class="exam-bar" id="examBar" style="display:none;">
+        <div class="exam-info">
+          <span>⏱ Đề thi thử ngẫu nhiên</span>
+          <label>Số câu:
+            <select id="examCountSelect" class="select-input">
+              <option value="20">20 câu</option>
+              <option value="40" selected>40 câu</option>
+              <option value="60">60 câu</option>
+              <option value="100">100 câu</option>
+            </select>
+          </label>
+          <span id="examScoreBadge"></span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn primary" id="btnNewExam">🎲 Tạo đề mới</button>
+        </div>
+      </section>
+
+      <section id="singleNavTop" class="single-nav" style="display:none;">
+        <button class="btn" id="btnPrevTop">← Câu trước</button>
+        <div style="text-align:center;">
+          <strong id="singleCounter">Câu 1 / 1</strong>
+          <div class="kbd-hint">Phím tắt: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> chọn · <kbd>←</kbd> <kbd>→</kbd> chuyển câu</div>
+        </div>
+        <button class="btn primary" id="btnNextTop">Câu tiếp →</button>
+      </section>
+
+      <section class="questions-container" id="questionsContainer"></section>
+
+      <section id="singleNavBot" class="single-nav" style="display:none;">
+        <button class="btn" id="btnPrevBot">← Câu trước</button>
+        <button class="btn" id="btnRetryCurrent">↺ Làm lại câu này</button>
+        <button class="btn primary" id="btnNextBot">Câu tiếp →</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Question Banks (Chapters 1 - 9) -->
+  <script src="data/ch1.js"></script>
+  <script src="data/ch2.js"></script>
+  <script src="data/ch3.js"></script>
+  <script src="data/ch4.js"></script>
+  <script src="data/ch5.js"></script>
+  <script src="data/ch6.js"></script>
+  <script src="data/ch7.js"></script>
+  <script src="data/ch8.js"></script>
+  <script src="data/ch9.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
